@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un vector, todas sus formas</title>
+<meta name="claude:search" content="Explicación interactiva en español de vectores en 2D para Física 1. Se arrastra la flecha o se mueven controles de magnitud y ángulo, y se ven la forma rectangular, los vectores unitarios, la polar y la cardinal. Plano cartesiano con norte, sur, este y oeste sobre fondo blanco con detalles azules. También: simulador de vectores, componentes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b2352;--pa:#fff;--gr:#d5e0f5;--v:#1450d2;--x:#c2410c;--y:#08705a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:24px 16px 40px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;color:var(--v)}p{margin:0}
+:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Un vector, todas sus formas</h1>
+<style>
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 32px;margin-top:18px;align-items:center}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;max-width:560px;margin:auto;background:var(--pa);border:2px solid var(--v);border-radius:14px}
+svg text{font:500 17px Outfit,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--pa);stroke-width:5px}
+#h{cursor:grab;touch-action:none}
+dl{margin:0}dl div{padding:9px 0;border-bottom:1px solid var(--gr)}dt{font-size:15px}dd{margin:0;font-size:21px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+</style>
+<div class="g">
+<svg viewBox="0 0 480 480" role="img" aria-label="Plano con un vector, sus componentes y sus ángulos">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--v)"/></marker></defs>
+<g id="grid"></g>
+<path d="M30 240H450M240 450V30" style="stroke:var(--ink);stroke-width:1.5"/>
+<text x="240" y="16">N (+y)</text><text x="240" y="465">S (−y)</text><text x="450" y="222">E (+x)</text><text x="30" y="222">O (−x)</text>
+<path id="a1" fill="none" style="stroke:var(--v);stroke-width:2.5"/>
+<path id="a2" fill="none" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4"/>
+<line id="cx" style="stroke:var(--x);stroke-width:5"/><line id="cy" style="stroke:var(--y);stroke-width:5"/>
+<line id="v" marker-end="url(#k)" style="stroke:var(--v);stroke-width:5"/>
+<text id="lx" style="fill:var(--x)">Ax</text><text id="ly" style="fill:var(--y)">Ay</text><text id="l1" style="fill:var(--v)">θ</text><text id="l2"></text>
+<circle id="h" r="26" fill="transparent"/>
+</svg>
+<dl>
+<div><dt>Rectangular</dt><dd id="r1"></dd></div>
+<div><dt>Vectores unitarios î, ĵ</dt><dd id="r2"></dd></div>
+<div><dt>Magnitud por dirección (Â mide 1)</dt><dd id="r6"></dd></div>
+<div><dt>Polar</dt><dd id="r3"></dd></div>
+<div><dt>Cardinal</dt><dd id="r4"></dd></div>
+</dl></div>
+<style>
+.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 32px;margin-top:20px}
+label{display:block;font-weight:500}input{width:100%;height:44px;margin:0;accent-color:var(--v)}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+button{font:500 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--v);border-radius:8px;background:none;color:var(--v);cursor:pointer}
+#go{background:var(--v);color:var(--bg)}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}#w{font-size:18px;max-width:68ch;min-height:3em}
+</style>
+<div class="c"><label for="m">Magnitud: <span id="mo"></span><input id="m" type="range" min="1" max="5" step="0.1" value="5"></label>
+<label for="t">Ángulo θ: <span id="to"></span><input id="t" type="range" min="0" max="359.9" step="0.1" value="36.9"></label></div>
+<div class="b"><button id="go">Girar</button><button data-t="36.9">Cuadrante I</button><button data-t="143.1">Cuadrante II</button><button data-t="216.9">Cuadrante III</button><button data-t="323.1">Cuadrante IV</button></div>
+<h2>¿Qué dice la calculadora?</h2><p id="w" ></p>
+</main>
+<script>{
+const $=i=>document.getElementById(i),C=240,K=36,R=Math.PI/180;
+let g='';for(let i=-5;i<=5;i++)g+=`<path d="M${C+i*K} 60V420M60 ${C+i*K}H420" style="stroke:var(--gr)"/>`;$('grid').innerHTML=g;
+const f=(n,d=2)=>{const s=n.toFixed(d);return +s===0?(0).toFixed(d):s.replace('-','−')};
+const ln=(e,a,b,c,d)=>Object.entries({x1:a,y1:b,x2:c,y2:d}).forEach(q=>e.setAttribute(...q));
+const at=(e,x,y)=>{e.setAttribute('x',x);e.setAttribute('y',y)};
+const arc=(r,a,b)=>Array.from({length:73},(_,i)=>{const q=(a+(b-a)*i/72)*R;return(i?'L':'M')+(C+r*Math.cos(q)).toFixed(1)+' '+(C-r*Math.sin(q)).toFixed(1)}).join('');
+const uv=(x,y)=>`${f(x)} î ${+y.toFixed(2)<0?'−':'+'} ${f(Math.abs(y))} ĵ`;
+function draw(){
+ const m=+$('m').value,t=+$('t').value,ux=Math.cos(t*R),uy=Math.sin(t*R),x=m*ux,y=m*uy,X=C+x*K,Y=C-y*K;
+ const b=+((450-t)%360).toFixed(1);
+ ln($('cx'),C,C,X,C);ln($('cy'),X,C,X,Y);ln($('v'),C,C,X,Y);$('h').setAttribute('cx',X);$('h').setAttribute('cy',Y);
+ $('a1').setAttribute('d',arc(34,0,t));const s0=b>90&&b<270?-90:90,s1=b>270?450-b:90-b,al=Math.abs(s1-s0);$('a2').setAttribute('d',arc(52,s0,s1));
+ at($('lx'),(C+X)/2,C+(y<0?-18:18));at($('ly'),X+(x<0?-22:22),(C+Y)/2);
+ at($('l1'),C+20*Math.cos(t/2*R),C-20*Math.sin(t/2*R));const q=(s0+s1)/2*R;at($('l2'),C+80*Math.cos(q),C-74*Math.sin(q));$('l2').textContent=f(al,1)+'°';
+ $('lx').style.opacity=Math.abs(x)<.6?0:1;$('ly').style.opacity=Math.abs(y)<.6?0:1;$('l1').style.opacity=t<25?0:1;$('l2').style.opacity=al<25||al>89.9?0:1;
+ const p={0:'norte',90:'este',180:'sur',270:'oeste'}[b];
+ const c=p||(b<90?`Norte ${f(b,1)}° Este`:b<180?`Sur ${f(180-b,1)}° Este`:b<270?`Sur ${f(b-180,1)}° Oeste`:`Norte ${f(360-b,1)}° Oeste`);
+ const M=f(m,1)+' m';
+ $('r1').textContent=`(${f(x)}, ${f(y)}) m`;$('r2').textContent=uv(x,y)+' m';$('r6').textContent=`${M} · (${uv(ux,uy)})`;
+ $('r3').textContent=`${M}, ${f(t,1)}°`;$('r4').textContent=`${M}, ${c}`;
+ $('mo').textContent=M;$('to').textContent=f(t,1)+'°';
+ let w;
+ if(Math.abs(ux)<1e-6)w='Ax = 0, así que la división no existe. Mira la flecha: apunta directo al '+(uy>0?'norte, θ = 90°.':'sur, θ = 270°.');
+ else{const k=Math.atan(uy/ux)/R;w=`tan⁻¹(Ay / Ax) = ${f(k,1)}°. `+(x<0?`Como Ax es negativa, suma 180°: θ = ${f(t,1)}°.`:+k.toFixed(1)<0?`Es correcto, pero negativo. Suma 360°: θ = ${f(t,1)}°.`:'Ya es el ángulo correcto: no hay que sumar nada.')}
+ $('w').textContent=w;
+}
+let run=0,last=0;
+const stop=()=>{run=0;$('go').textContent='Girar'};
+const step=n=>{if(!run)return;acc=(acc+Math.min(n-last,50)*.03)%360;last=n;$('t').value=Math.min(acc,359.9);draw();requestAnimationFrame(step)};
+let acc=0;
+$('go').onclick=()=>{if(run)return stop();run=1;$('go').textContent='Pausar';acc=+$('t').value;last=performance.now();requestAnimationFrame(step)};
+$('m').oninput=draw;$('t').oninput=()=>{stop();draw()};
+document.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{stop();$('t').value=e.dataset.t;draw()});
+const h=$('h'),svg=h.ownerSVGElement;
+h.onpointerdown=e=>{stop();h.setPointerCapture(e.pointerId)};
+h.onpointermove=e=>{if(!h.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*480/r.width-C,y=C-(e.clientY-r.top)*480/r.height;
+ $('m').value=Math.hypot(x,y)/K;$('t').value=Math.min((Math.atan2(y,x)/R+360)%360,359.9);draw()};
+const hot=window.claude?.hot,start=d=>{if(d?.m){$('m').value=d.m;$('t').value=d.t}draw()};
+hot?.snapshot?.(()=>({m:$('m').value,t:$('t').value}));
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
